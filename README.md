@@ -1,74 +1,105 @@
-# Radio Astronomy Instrumentation, Telescope Control & DSP Projects
+# 个人科研与工程项目
 
-Overview of my engineering and research projects across **large submillimeter telescope control & hardware-in-the-loop (HIL) simulation**, **custom servo/interface PCB hardware**, **wideband RFSoC/FPGA digital spectrometers**, and **scientific control software**.
+我的研究与开发工作主要围绕射电天文仪器、望远镜控制系统、数字信号处理及嵌入式系统展开，涵盖从硬件电路设计、FPGA 开发、实时控制到科学数据处理与上位机软件开发的完整过程。
 
----
+目前主要参与 LCT 10.4 m 亚毫米波望远镜控制系统的研究与开发，同时开展射电天文数字终端、观测设备控制及相关科研软件的开发工作。
 
-## Featured Repositories
+此外，我也在探索独立游戏开发、像素美术与交互设计（当然是ai辅助）。
 
-### LCT 10.4 m Submillimeter Telescope Control, HIL Simulation & Hardware
+## 研究与开发方向
 
-1. **[LCT 10.4 m Submillimeter Telescope HIL Digital Twin Observatory (`lct-sim-observatory`)](https://github.com/SHIXIANDONG/lct-sim-observatory)**
-   - **Stack**: `SystemVerilog / Quartus (EP4CE10 FPGA)` · `C / EtherCAT (CX9240 & EL6002)` · `C++ / CORBA` · `Python / PySide6 (2D/3D HMI)`
-   - End-to-end hardware-in-the-loop observatory simulator (`v1.2`) integrating `15`-axis `EP4CE10` FPGA firmware (`1502` dual-UART line-buffered anti-crosstalk architecture), `CX9240` EtherCAT/serial bridges, CORBA virtual instruments, an independent sky physics daemon, and an ISA-101 dual-page 2D/3D industrial HMI (`25.0 Hz` zero-drop telemetry). Verified `23/23` automated hardware gates PASS and `102/102` multi-round real-hardware stress tests PASS, complete with test manuals and engineering design documentation.
-
-2. **[LCT Supervisory Control Colored Timed-Arc Petri Net (`lct-petri-net`)](https://github.com/SHIXIANDONG/lct-petri-net)**
-   - **Stack**: `TAPAAL 4.0.4 (CTAPN)` · `draw.io / PDF Vector Atlas` · `Standalone Interactive HTML`
-   - Formal 4-tier supervisory control model (`v12`) spanning `14` functional subnets (`114` independent places, `18` shared places, `184` transitions, `765` directed arcs) covering command arbitration, `10 ms` tracking/servo interlocks, M2–M5 optomechanical subsystems, and `SMC1`–`SMC4` serial mutex pools. Includes a `15`-page editable vector atlas and a standalone offline interactive HTML walkthrough of `66` nominal and fault-recovery paths.
-
-3. **[LCT Azimuth Dual-Motor Hardware Preload Board (`lct-an1-preload-pcb`)](https://github.com/SHIXIANDONG/lct-an1-preload-pcb)**
-   - **Stack**: `EasyEDA Pro (2-Layer PCB, 96 × 78 mm)` · `TP2271-TR Analog Control` · `LEM LA 25-NP Hall Feedback` · `4-Domain Galvanic Isolation`
-   - Production-ready JLCPCB PCBA hardware preload & interlock board (`LCT-AN1 Rev B.3`, `99` top-side components, Gerber/BOM/CPL) splitting a single `EL4134` `±10 V` velocity command into opposing anti-backlash dual-motor (`APZ-090-50-C` + `J100`) drive references with `±9.1 V` output clamping, `108.8 mV/A` differential armature-current feedback, isolated dual health optocouplers (`EL1819`), dual-DO + `±15 V` rail-supervisor relay enable interlock, bottom `AGND` return plane, and cuttable `RW`/`RE` output debug bridges.
-
-4. **[LCT CX9240 Real-Time Control & HAU ARM64 Port (`lct-cx9240`)](https://github.com/SHIXIANDONG/lct-cx9240)**
-   - **Stack**: `C / C++` · `Beckhoff CX9240 RT-Linux (ARM64)` · `SOEM EtherCAT`
-   - Core HAU/OBS antenna control codebase ported to ARM64 Linux on `CX9240`, featuring the SOEM EtherCAT I/O bridge (`EL4134`/`EL5032`/`EL1819`/`EL2809`/`EL6002`), APZ single/dual-motor bench drivers, ESC watchdog & sample-freshness guards, and automated regression test suites.
+- **望远镜控制** — 实时控制系统、伺服驱动、硬件在环仿真与形式化建模
+- **射电天文仪器** — 数字频谱仪、射频信号采集与天文观测终端
+- **嵌入式系统** — FPGA、RFSoC、ARM Linux 与工业通信
+- **电子硬件** — 模拟电路、信号调理、PCB 设计与硬件调试
+- **科学计算** — 天文数据处理、频谱分析与数据可视化
 
 ---
 
-### Radio Astronomy Spectrometers & Mount Control
+## 01　LCT 10.4 m 亚毫米波望远镜
 
-5. **[ZU47DR RFSoC Dual-Channel 2 GHz Astronomical Spectrometer (`rfevm`)](https://github.com/SHIXIANDONG/rfevm)**
-   - **Stack**: `C` (ARM Cortex-A53 Linux) · `Zynq UltraScale+ RFSoC (XCZU47DR)` · `WebSocket` · `Python`
-   - Dual `1 GSPS` RF-ADC receive chains (`2 GHz` aggregate bandwidth) with `4096`-point FFT, persistent narrowband spur masking, local-median RFI excision, synchronous `Signal - Reference` differencing, live WebSocket quicklook telemetry, and NVMe SSD `.bin`/`.json` science product archiving. Includes full bilingual technical manual and core DSP source modules.
+### [LCT 实时控制系统升级](https://github.com/SHIXIANDONG/lct-cx9240)
 
-6. **[PlutoSDR HI 21 cm Neutral Hydrogen Spectrometer (`pluto-hi21cm-spectrometer`)](https://github.com/SHIXIANDONG/pluto-hi21cm-spectrometer)**
-   - **Stack**: `Verilog HDL` · `Embedded C` · `Python` · `C++ / Qt`
-   - End-to-end `1.42 GHz` neutral hydrogen line spectrometer on ADALM-Pluto (`AD9363` + `XC7Z010`), combining a `4`-tap Blackman-Harris Polyphase Filter Bank (PFB) + `4096`-point FFT design, board-side spectrum streamer, host session recorder, and C++ Qt desktop GUI with `ON - OFF` sky calibration.
+开展 LCT 天线控制系统在 Beckhoff CX9240 平台上的移植与开发，实现传统控制程序向 ARM64 Linux 平台的迁移，集成 EtherCAT 现场总线、编码器采集、伺服驱动及双电机台架控制功能。
 
-7. **[Radio Telescope Mount Control System (`radio-telescope-mount-control`)](https://github.com/SHIXIANDONG/radio-telescope-mount-control)**
-   - **Stack**: `Python` (`REST API`, `pytest`) · `C++ / Qt` · `RS-485 / Pelco-D`
-   - Hardware-isolated control daemon (`mountd`) and C++ Qt operator console for `PTS3050DZ` radio telescope mounts, featuring latched `ESTOP`/`FAULT` safety interlocks, `RA/Dec` astronomical tracking, raster scan planning, Stellarium integration, and full `dry-run` simulation mode.
+`C` `C++` `ARM64` `Linux` `EtherCAT` `SOEM`
 
----
+### [模拟天文台](https://github.com/SHIXIANDONG/lct-sim-observatory)
 
-## Academic Presentations & Scientific Tooling
+构建面向望远镜控制系统开发与测试的硬件在环仿真平台。通过 FPGA 和计算机模拟望远镜主轴、光机机构及辅助设备，结合实际控制器与二维、三维监控界面，支持控制程序调试和系统级功能验证。
 
-- **[Academic Presentations & Defense Archive (`academic-presentations`)](https://github.com/SHIXIANDONG/academic-presentations)**: Curated doctoral/master's research talks, thesis defense decks, conference posters (wideband RFSoC spectrometer, Antarctic & submillimeter astronomy, LCT optomechanical control & astronomical navigation), and observation logs.
-- **Scientific Spectral & Site Characterization Tooling**: Astronomical coordinate engines, PCA-based `21 cm` baseline removal, and multi-site precipitable water vapor (PWV) analysis pipelines.
+`SystemVerilog` `FPGA` `C++` `Python` `PySide6` `CORBA`
 
----
+### [方位硬件预载板 AN1](https://github.com/SHIXIANDONG/lct-an1-preload-pcb)
 
-## Contact | 联系方式
+针对望远镜方位轴双电机驱动中的齿轮间隙问题，设计硬件预载与接口电路，实现双电机速度指令分配、电流反馈、信号隔离及驱动使能联锁。仓库包含电路原理图、PCB 源工程、生产文件及设计复核记录。
 
-For technical discussions, full hardware/FPGA reproduction inquiries, or research collaboration, feel free to reach out:
+`模拟电路` `PCB` `EasyEDA Pro` `伺服控制` `硬件联锁`
 
-- **Email**: `230269149@seu.edu.cn`
+### [Petri 网建模](https://github.com/SHIXIANDONG/lct-petri-net)
+
+论文工作暂未发表
+
+`Petri Net` `CTAPN` `TAPAAL` `形式化建模` `HTML`
 
 ---
 
-## 中文导览
+## 02　射电天文仪器与数字终端
 
-这里汇总我在**大型亚毫米波望远镜控制系统与硬件在环数字孪生**、**伺服与接口硬件 PCB 设计**、**射电天文数字后端（RFSoC / FPGA 宽带频谱仪）**及**科学仪器上位机软件**方向的代表性工程：
+### [基于 RFSoC 的双通道宽带天文数字频谱仪](https://github.com/SHIXIANDONG/rfevm)
 
-### LCT 10.4 m 亚毫米波望远镜控制、仿真与硬件
-- **[`lct-sim-observatory` — LCT 10.4 m 硬件在环模拟天文台（v1.2）](https://github.com/SHIXIANDONG/lct-sim-observatory)**：包含 `EP4CE10` 15 轴 FPGA 固件（`1502` 双串口防串扰架构）、`CX9240` EtherCAT/串口桥、CORBA 虚拟仪器、ISA-101 2D/3D 工业监控上位机（25.0 Hz 零丢帧）、完整测试手册与设计原理工程手册（实机 `23/23` 自动化门禁与 `102/102` 压测全通过）。
-- **[`lct-petri-net` — LCT 监督控制有色时间弧 Petri 网（CTAPN v12）](https://github.com/SHIXIANDONG/lct-petri-net)**：4 层 14 子网可执行 TAPAAL 形式化模型（114 独立库所 / 18 共享库所 / 184 变迁 / 765 有向弧）、15 页矢量图册及内置 66 条运行与故障路径的离线交互式 HTML 演示。
-- **[`lct-an1-preload-pcb` — LCT 方位双电机硬件预载板（LCT-AN1 Rev B.3）](https://github.com/SHIXIANDONG/lct-an1-preload-pcb)**：96 × 78 mm 双层全顶面贴装 PCB 工程与嘉立创 Gerber/BOM/CPL 生产包，实现单路速度给定防背隙预载分配、双 `LA 25-NP` 电流差反馈、±9.1 V 输出限幅、四域隔离健康反馈与双 DO / ±15 V 串联使能连锁。
-- **[`lct-cx9240` — LCT CX9240 实时控制与 HAU ARM64 移植源码](https://github.com/SHIXIANDONG/lct-cx9240)**：基于倍福 CX9240 RT-Linux 与 SOEM EtherCAT 的主轴与 I/O 桥接程序、APZ 台架驱动、看门狗安全防护与自动化回归测试集。
+基于 Xilinx Zynq UltraScale+ RFSoC ZU47DR 平台开发双通道宽带数字频谱仪，实现射频信号采集、频谱计算、射频干扰抑制、信号与参考谱差分、实时频谱显示及科学数据存储。
 
-### 射电天文数字频谱仪与望远镜云台控制
-- **[`rfevm` — ZU47DR RFSoC 双通道 2 GHz 宽带天文频谱读出系统](https://github.com/SHIXIANDONG/rfevm)**：核心天文频谱处理源码、在线杂散/RFI 抑制算法、数据读取脚本与完整中英系统技术手册。
-- **[`pluto-hi21cm-spectrometer` — PlutoSDR 21 cm 中性氢谱线频谱仪](https://github.com/SHIXIANDONG/pluto-hi21cm-spectrometer)**：4 抽头多相滤波器组（PFB）与 4096 点 FFT HDL 设计、板端 C 服务及 C++ Qt 频谱上位机完整源码。
-- **[`radio-telescope-mount-control` — 射电望远镜云台控制系统](https://github.com/SHIXIANDONG/radio-telescope-mount-control)**：Python `mountd` 后端服务、安全联锁状态机、天文坐标跟踪、Stellarium 联动及 C++ Qt 客户端完整源码与单元测试。
-- **[`academic-presentations` — 学术汇报、学位答辩与会议海报归档](https://github.com/SHIXIANDONG/academic-presentations)**：博硕阶段核心科研汇报、答辩终版 PPT、国际/国内会议海报及观测记录精选归档。
+`RFSoC` `ZU47DR` `C` `DSP` `FFT` `RFI`
+
+### [RFEVM V2.0 完整工程](https://github.com/SHIXIANDONG/rfevm_V2.0)
+
+归档 RFSoC 天文频谱读出系统的稳定运行版本，采用可编程逻辑完成数据采集、ARM 处理器完成频谱计算的系统架构，保留硬件平台文件、Vitis 应用源码、SD 卡部署文件及相关开发资料。
+
+`RFSoC` `Vitis` `ARM` `Embedded Linux` `C`
+
+### [基于 PlutoSDR 的 21 cm 中性氢谱线频谱仪](https://github.com/SHIXIANDONG/pluto-hi21cm-spectrometer)
+
+面向银河系中性氢 21 cm 谱线观测，基于 ADALM-Pluto 软件无线电平台开发数字频谱仪，集成多相滤波器组、FFT 频谱分析、嵌入式数据传输、观测记录及频谱显示功能。
+
+`PlutoSDR` `AD9363` `Verilog` `PFB` `FFT` `C++` `Qt`
+
+### [射电望远镜云台控制系统](https://github.com/SHIXIANDONG/radio-telescope-mount-control)
+
+开发面向小型射电望远镜的自动化云台控制系统，支持天文坐标转换、天体跟踪、栅格扫描、Stellarium 联动及设备安全，提供后端控制服务和桌面操作界面。
+
+`Python` `C++` `Qt` `RS-485` `Pelco-D` `Stellarium`
+
+---
+
+## 03　科学计算与学术资料
+
+### [科研代码与天文数据处理](https://github.com/SHIXIANDONG/research-code)
+
+整理科研过程中开发的数据处理与分析程序，主要包括天文坐标转换、银心可观测时间计算、中性氢频谱基线处理、主成分分析、大气可降水量分析及科研绘图工具。
+
+`Python` `MATLAB` `PCA` `天文数据处理` `数据可视化`
+
+---
+
+## 技术栈
+
+| 领域 | 技术与工具 |
+| --- | --- |
+| 编程语言 | C、C++、Python、MATLAB、JavaScript |
+| 硬件描述语言 | Verilog、SystemVerilog |
+| FPGA 与 SoC | Xilinx RFSoC、Zynq、Intel Cyclone IV |
+| 嵌入式与实时系统 | ARM、Embedded Linux、RT-Linux、LynxOS |
+| 工业通信 | EtherCAT、RS-485、UART、TCP/IP、CORBA |
+| 硬件设计 | EasyEDA Pro、模拟电路、PCB 设计 |
+| 开发工具 | Vivado、Vitis、Quartus、Verilator、Git |
+| 软件与可视化 | Qt、PySide6、Matplotlib、HTML5 Canvas |
+| 科学计算与建模 | FFT、PFB、PCA、Petri Net、TAPAAL |
+
+---
+
+## 联系方式
+
+欢迎就射电天文仪器、望远镜控制系统、数字信号处理及相关工程技术进行交流与合作。
+
+**Email**：[230269149@seu.edu.cn](mailto:230269149@seu.edu.cn)
