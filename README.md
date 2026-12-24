@@ -36,12 +36,6 @@ I designed the AN1 board to reduce gear backlash in the telescope’s dual-motor
 
 `Analog Circuits` `PCB` `EasyEDA Pro` `Servo Control` `Hardware Interlocks`
 
-### [Petri Net Modeling](https://github.com/SHIXIANDONG/lct-petri-net)
-
-The paper on this work has not yet been published.
-
-`Petri Nets` `CTAPN` `TAPAAL` `Formal Modeling` `HTML`
-
 ---
 
 ## 02 · Radio Astronomy Instruments and Digital Backends
@@ -94,7 +88,7 @@ These Python and MATLAB tools convert astronomical coordinates, calculate observ
 | Hardware design | EasyEDA Pro, analog circuit design, PCB design |
 | Development tools | Vivado, Vitis, Quartus, Verilator, Git |
 | Software and visualization | Qt, PySide6, Matplotlib, HTML5 Canvas |
-| Scientific computing and modeling | FFT, PFB, PCA, Petri nets, TAPAAL |
+| Scientific computing and modeling | FFT, PFB, PCA |
 
 ---
 
